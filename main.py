@@ -37,10 +37,33 @@ def coordonnes_seuil_maximum(plateau: plateau_t) -> tuple[int,int]:
     return indice_max
 
 def valeur_seuil_max(plateau: plateau_t) -> float:
+    """Renvoie la valeur du seuil maximum dans le plateau.
+
+    Prend en paramètre un plateau de type plateau_t
+    et renvoie le flottant correspond à la valeur du seuil max dans le plateau.
+    """
     x: int
     y: int
     x,y = coordonnes_seuil_maximum(plateau)
     return plateau[x][y]
+
+def perturbation_globale(plateau: plateau_t) -> plateau_t:
+    """Réalise la perturbation globale :
+    récupère la valeur du seuil le plus haute du plateau
+    et ajoute à chaque élément la difference entre le seuil et la valeur la plus haute.
+
+    Prend en paramètre un plateau de type plateau_t
+    et renvoie le plateau mis à jour après la perturbation globale.
+    """
+    f_max: float = valeur_seuil_max(plateau)
+    # Supposition que l'on a pas besoin de la valeur absolue de la difference, car pas indiqué dans le papier
+    difference: float = F_RUPTURE - f_max
+
+    for x in range(LONGUEURE_PLATEAU):
+            for y in range(LONGUEURE_PLATEAU):
+                plateau[x][y] += difference
+
+    return plateau
 
 # Génère le plateau avec des forces aléatoires
 plateau: plateau_t = [[random() * F_RUPTURE for _ in range(LONGUEURE_PLATEAU)] for _ in range(LONGUEURE_PLATEAU)]
