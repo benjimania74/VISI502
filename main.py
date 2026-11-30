@@ -23,7 +23,7 @@ def coordonnes_seuil_maximum(plateau: plateau_t) -> tuple[int,int]:
     et renvoie un tuple de deux entiers (x, y)
     correspondant aux coordonnées du seuil maximum.
     """
-    if not plateau or plateau[0]:
+    if not plateau or not plateau[0]:
         raise ValueError("Le plateau est vide : impossible de trouver le seuil maximum.")
 
     indice_max: tuple[int,int] = 0,0
@@ -33,6 +33,7 @@ def coordonnes_seuil_maximum(plateau: plateau_t) -> tuple[int,int]:
         for y in range(LONGUEURE_PLATEAU):
             if(plateau[x][y] > valeur_max):
                 indice_max = x,y
+                valeur_max = plateau[x][y]
     return indice_max
 
 # Génère le plateau avec des forces aléatoires
