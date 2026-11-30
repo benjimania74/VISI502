@@ -36,5 +36,11 @@ def coordonnes_seuil_maximum(plateau: plateau_t) -> tuple[int,int]:
                 valeur_max = plateau[x][y]
     return indice_max
 
+def valeur_seuil_max(plateau: plateau_t) -> float:
+    x: int
+    y: int
+    x,y = coordonnes_seuil_maximum(plateau)
+    return plateau[x][y]
+
 # Génère le plateau avec des forces aléatoires
 plateau: plateau_t = [[random() * F_RUPTURE for _ in range(LONGUEURE_PLATEAU)] for _ in range(LONGUEURE_PLATEAU)]
