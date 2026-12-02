@@ -65,5 +65,25 @@ def perturbation_globale(plateau: plateau_t) -> plateau_t:
 
     return plateau
 
+def rupture(plateau: plateau_t, x: int ,y: int):
+    """Réalise la rupture:
+    Transfère une partie de la force se trouvant aux coordonnées (x,y) à ses voisins
+    """
+    # force qui sera ajoutée aux voisins
+    force_ajoutee: float = alpha * plateau[x][y]
+    # on met la force actuelle à 0
+    plateau[x][y] = 0
+
+    # on répartie la force sur ses voisins
+    if x != 0:
+        plateau[x-1][y] += force_ajoutee
+    if x != LONGUEURE_PLATEAU - 1:
+        plateau[x+1][y] += force_ajoutee
+    if y != 0:
+        plateau[x][y-1] += force_ajoutee
+    if y != LONGUEURE_PLATEAU - 1:
+        plateau[x][y+1] += force_ajoutee
+    
+
 # Génère le plateau avec des forces aléatoires
 plateau: plateau_t = [[random() * F_RUPTURE for _ in range(LONGUEURE_PLATEAU)] for _ in range(LONGUEURE_PLATEAU)]
